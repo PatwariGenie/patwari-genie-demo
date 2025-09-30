@@ -1,0 +1,77 @@
+🔹 Git Workflow with Your .bat Scripts
+1️⃣ First-Time Setup
+
+Run git-setup-push.bat
+
+This configures your Git identity (with GitHub no-reply email) and pushes the project to GitHub for the first time.
+👉 You only need this once.
+
+2️⃣ Daily Development (Working on Features)
+
+When you want to start a new feature:
+
+Run git-new-branch.bat
+
+Enter a branch name like feature-login or fix-navbar.
+
+This creates and switches you to that branch.
+
+Any changes you make will be isolated from main.
+
+Do your coding work in the branch.
+
+Save changes and run git-sync.bat
+
+This commits and pushes your changes to GitHub (inside your feature branch).
+
+3️⃣ Updating Your Branch with Latest main
+
+Before finishing your feature, keep it updated:
+
+Run git-pull.bat while on main → gets the latest code.
+
+Then switch back to your feature branch (git checkout feature-login) and run:
+
+git merge main
+
+
+Or just use GitHub pull requests (if you prefer GUI).
+
+4️⃣ Merging Feature Branch into Main
+
+When your feature is ready:
+
+Run git-merge-branch.bat
+
+Enter your branch name (e.g., feature-login).
+
+It will:
+
+Switch to main
+
+Pull the latest main
+
+Merge your branch into main
+
+Push updated main to GitHub
+
+Optionally, delete the feature branch after merging:
+
+git branch -d feature-login
+git push origin --delete feature-login
+
+5️⃣ Getting Latest Updates Anytime
+
+Run git-pull.bat to sync your local code with GitHub.
+
+✅ Example Workflow in Action
+
+Day 1: git-new-branch.bat → create feature-login
+
+Work: edit files, then run git-sync.bat → commit + push changes
+
+Next day: run git-pull.bat (on main) → get updates
+
+Finish feature: run git-merge-branch.bat → merge feature-login into main
+
+Done 🎉
