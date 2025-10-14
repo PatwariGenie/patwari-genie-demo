@@ -1,0 +1,274 @@
+/*
+ |-------------------------------------------------------------------------
+ | Modern, accessible form styles
+ | - Works with plain HTML and Blade templates
+ | - No dependency on Tailwind; plays nicely if Tailwind is present
+ | - Applies sensible defaults to inputs, selects, textareas, and buttons
+ | - Opt-in enhancements via utility classes like .form-card and .btn
+ |-------------------------------------------------------------------------
+*/
+
+:root {
+  --bg: #ffffff;
+  --bg-muted: #f8fafc; /* slate-50 */
+  --text: #0f172a; /* slate-900 */
+  --text-muted: #475569; /* slate-600 */
+  --border: #e2e8f0; /* slate-200 */
+  --border-strong: #cbd5e1; /* slate-300 */
+  --primary: #2563eb; /* blue-600 */
+  --primary-700: #1d4ed8; /* blue-700 */
+  --primary-900: #1e40af; /* blue-900 */
+  --danger: #ef4444; /* red-500 */
+  --ring-alpha: 0.25;
+  --radius-lg: 14px;
+  --radius: 10px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 2px rgba(2, 6, 23, .06), 0 1px 1px rgba(2, 6, 23, .04);
+  --shadow-md: 0 6px 16px rgba(2, 6, 23, .08), 0 2px 6px rgba(2, 6, 23, .06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1220;
+    --bg-muted: #0f172a;
+    --text: #e5e7eb;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #60a5fa; /* blue-400 */
+    --primary-700: #3b82f6; /* blue-500 */
+    --primary-900: #1d4ed8; /* blue-700 */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .35), 0 1px 1px rgba(0, 0, 0, .25);
+    --shadow-md: 0 8px 22px rgba(0, 0, 0, .35), 0 3px 10px rgba(0, 0, 0, .25);
+  }
+}
+
+/*
+ * Form layout and spacing
+ */
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  background: var(--bg);
+}
+
+legend {
+  font-weight: 700;
+  color: var(--text);
+  padding: 0 .5rem;
+}
+
+label {
+  display: inline-block;
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+small, .hint {
+  color: var(--text-muted);
+  font-size: .85rem;
+}
+
+/*
+ * Inputs
+ * - Use :where to keep specificity low so utilities can override
+ */
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+       select,
+       textarea) {
+  appearance: none;
+  width: 100%;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .75rem .9rem;
+  line-height: 1.4;
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+  box-shadow: var(--shadow-sm) inset;
+}
+
+:where(input, select, textarea)::placeholder {
+  color: var(--text-muted);
+}
+
+:where(input, select, textarea):hover {
+  border-color: var(--border-strong);
+}
+
+:where(input, select, textarea):focus {
+  outline: none;
+  border-color: color-mix(in oklab, var(--primary) 60%, var(--border));
+  box-shadow:
+    0 0 0 4px color-mix(in oklab, var(--primary) calc(var(--ring-alpha) * 100%), transparent),
+    var(--shadow-sm) inset;
+}
+
+:where(input, select, textarea)[aria-invalid="true"],
+:where(input, select, textarea).is-invalid {
+  border-color: var(--danger);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Autofill fix for WebKit */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text);
+  -webkit-box-shadow: 0 0 0px 1000px var(--bg) inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Checkboxes and radios leverage accent-color for simplicity */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--primary);
+}
+
+/* File input */
+input[type="file"] {
+  border: 1px dashed var(--border);
+  padding: .9rem;
+}
+
+/*
+ * Buttons
+ */
+button,
+input[type="submit"],
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--primary);
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) - 2px);
+  padding: .7rem 1rem;
+  cursor: pointer;
+  transition: transform .06s ease, box-shadow .2s ease, background-color .2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+button:hover,
+input[type="submit"]:hover,
+.btn:hover {
+  background: var(--primary-700);
+}
+
+button:active,
+input[type="submit"]:active,
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+button:disabled,
+input[type="submit"]:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  color: var(--text);
+  background: transparent;
+  border-color: var(--border);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-muted);
+}
+
+.btn-danger {
+  background: var(--danger);
+}
+
+/*
+ * Layout helpers
+ */
+.form-row {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .form-row.two-col { grid-template-columns: 1fr 1fr; }
+  .form-row.three-col { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+.actions { display: flex; gap: .75rem; align-items: center; }
+.actions.right { justify-content: flex-end; }
+.actions.center { justify-content: center; }
+
+.form-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-md);
+}
+
+.input-group { display: grid; gap: .35rem; }
+.input-error { color: var(--danger); font-size: .85rem; }
+
+/*
+ * Floating label pattern (optional)
+ * Markup:
+ *   <div class="float-field">
+ *     <input id="email" placeholder=" " />
+ *     <label for="email">Email</label>
+ *   </div>
+ */
+.float-field { position: relative; }
+.float-field > input,
+.float-field > textarea {
+  padding-top: 1.25rem;
+}
+.float-field > label {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  color: var(--text-muted);
+  font-weight: 500;
+  background: transparent;
+  transition: all .15s ease;
+  pointer-events: none;
+}
+.float-field > input:focus + label,
+.float-field > input:not(:placeholder-shown) + label,
+.float-field > textarea:focus + label,
+.float-field > textarea:not(:placeholder-shown) + label {
+  top: 6px;
+  transform: translateY(-50%);
+  font-size: .75rem;
+  color: color-mix(in oklab, var(--primary) 70%, var(--text-muted));
+}
+
+/*
+ * Utility: visually hidden (screen-reader only)
+ */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
